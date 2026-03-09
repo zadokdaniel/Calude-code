@@ -1,0 +1,13 @@
+{
+  "name": "framework-template-app",
+  "version": "1.0.0",
+  "description": "Create, store, and fill framework templates as markdown files",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

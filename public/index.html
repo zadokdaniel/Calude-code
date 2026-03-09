@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Framework Templates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Framework Templates</h1>
+    <nav>
+      <button class="nav-btn active" data-view="templates">Templates</button>
+      <button class="nav-btn" data-view="filled">Filled Frameworks</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TEMPLATES VIEW -->
+    <section id="templates-view" class="view active">
+      <div class="toolbar">
+        <h2>Templates</h2>
+        <button id="new-template-btn" class="btn primary">+ New Template</button>
+      </div>
+      <div id="templates-list" class="card-grid"></div>
+    </section>
+
+    <!-- FILLED VIEW -->
+    <section id="filled-view" class="view">
+      <div class="toolbar">
+        <h2>Filled Frameworks</h2>
+      </div>
+      <div id="filled-list" class="card-grid"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: Template Editor -->
+  <div id="template-modal" class="modal hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2 id="template-modal-title">New Template</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="template-form">
+        <label>Template Name
+          <input type="text" id="tpl-name" required placeholder="e.g. SWOT Analysis">
+        </label>
+        <label>Descriptor <span class="hint">(when to use this framework)</span>
+          <textarea id="tpl-descriptor" rows="2" placeholder="Use this when you need to evaluate strengths, weaknesses, opportunities, and threats..."></textarea>
+        </label>
+        <label>Framework Body <span class="hint">(use {{placeholder}} for fillable fields)</span>
+          <textarea id="tpl-body" rows="14" required placeholder="## Strengths&#10;{{strengths}}&#10;&#10;## Weaknesses&#10;{{weaknesses}}&#10;&#10;## Opportunities&#10;{{opportunities}}&#10;&#10;## Threats&#10;{{threats}}"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancel-template">Cancel</button>
+          <button type="submit" class="btn primary">Save Template</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Fill Framework -->
+  <div id="fill-modal" class="modal hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2 id="fill-modal-title">Fill Framework</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div id="fill-descriptor" class="descriptor-box"></div>
+      <form id="fill-form">
+        <label>Name for this filled framework
+          <input type="text" id="fill-name" required placeholder="e.g. SWOT - Project Alpha">
+        </label>
+        <label>Content
+          <textarea id="fill-body" rows="16" required></textarea>
+        </label>
+        <input type="hidden" id="fill-template-id">
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancel-fill">Cancel</button>
+          <button type="submit" class="btn primary">Save Filled Framework</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: View filled framework -->
+  <div id="view-modal" class="modal hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2 id="view-modal-title">View</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div id="view-descriptor" class="descriptor-box"></div>
+      <pre id="view-body" class="view-body"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn close-view-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
